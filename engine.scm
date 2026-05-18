@@ -724,7 +724,7 @@ Path: ~a" path)))))
              (timing (ly:context-find context 'Timing))
              (measure (ly:context-property timing 'currentBarNumber))
              (measurePos (ly:context-property timing 'measurePosition))
-             (measure-length (ly:context-property timing 'measureLength))
+             (measure-length (short-mom->moment (ly:context-property timing 'measureLength)))
              (positions (tree-get-keys context-mods (list measure))))
         ; propagate mods into the next measure, if the moment exceeds measure-length
         ; TODO this works as long there are no cadenza parts! (look for Timing.timing = #f)
